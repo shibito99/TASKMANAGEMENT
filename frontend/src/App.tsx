@@ -18,10 +18,10 @@ export default function App() {
   useEffect(() => { void fetchBoard() }, [fetchBoard])
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'linear-gradient(135deg, #1565c0 0%, #1976d2 50%, #1e88e5 100%)' }}>
-      <header className="flex items-center justify-between px-4 h-12 flex-shrink-0" style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', borderBottom: '1px solid rgba(255,255,255,0.2)' }}>
-        <h1 className="text-white font-bold text-lg tracking-wide">📌 タスク管理アプリ</h1>
-        {board && <span className="text-white/70 text-sm">{board.title}</span>}
+    <div className="min-h-screen flex flex-col" style={{ background: 'linear-gradient(135deg, #6d28d9 0%, #db2777 40%, #ea580c 100%)' }}>
+      <header className="flex items-center justify-between px-5 h-14 flex-shrink-0" style={{ background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.25)' }}>
+        <h1 className="text-white font-black text-xl tracking-wide drop-shadow">🚀 タスク管理アプリ</h1>
+        {board && <span className="text-white/80 text-sm font-semibold bg-white/20 px-3 py-1 rounded-full">{board.title}</span>}
       </header>
 
       {error ? (

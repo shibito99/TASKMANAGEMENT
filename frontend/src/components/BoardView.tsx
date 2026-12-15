@@ -145,10 +145,10 @@ export default function BoardView({ board, onRefresh }: Props) {
           {/* リスト追加 */}
           <div className="min-w-60 flex-shrink-0">
             {addingList ? (
-              <div className="bg-gray-100 rounded-xl p-2 flex flex-col gap-2">
+              <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-3 flex flex-col gap-2 border border-white/30">
                 <input
                   type="text"
-                  className="w-full rounded-md border-2 border-blue-400 px-2 py-1.5 text-sm outline-none"
+                  className="w-full rounded-xl border-2 border-white/60 bg-white/90 px-3 py-2 text-sm outline-none focus:border-white font-semibold"
                   placeholder="リスト名を入力…"
                   value={listTitle}
                   onChange={e => setListTitle(e.target.value)}
@@ -161,13 +161,13 @@ export default function BoardView({ board, onRefresh }: Props) {
                 <div className="flex gap-1.5">
                   <button
                     onClick={handleAddList}
-                    className="bg-blue-600 text-white text-sm font-semibold px-3 py-1 rounded-md hover:bg-blue-700"
+                    className="bg-white text-purple-700 text-sm font-black px-4 py-1.5 rounded-xl hover:bg-white/90 transition-all hover:scale-105 active:scale-95 shadow"
                   >
                     追加
                   </button>
                   <button
                     onClick={() => { setAddingList(false); setListTitle('') }}
-                    className="text-gray-500 hover:text-gray-700 text-lg leading-none px-1"
+                    className="text-white/70 hover:text-white text-lg leading-none px-1 transition-colors"
                   >
                     ✕
                   </button>
@@ -176,7 +176,7 @@ export default function BoardView({ board, onRefresh }: Props) {
             ) : (
               <button
                 onClick={() => setAddingList(true)}
-                className="w-full bg-white/25 hover:bg-white/35 text-white font-semibold text-sm px-4 py-3 rounded-xl transition-colors text-left"
+                className="w-full bg-white/20 hover:bg-white/30 text-white font-black text-sm px-4 py-3.5 rounded-2xl transition-all text-left border border-white/20 hover:border-white/40 hover:scale-105 active:scale-95 backdrop-blur-sm"
               >
                 ＋ リスト追加
               </button>
