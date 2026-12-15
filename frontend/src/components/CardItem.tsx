@@ -10,9 +10,9 @@ type Props = {
 }
 
 const LABEL_STYLE: Record<string, string> = {
-  '#ef4444': 'bg-red-100 text-red-700',
-  '#f59e0b': 'bg-yellow-100 text-yellow-700',
-  '#22c55e': 'bg-green-100 text-green-700',
+  '#ef4444': 'bg-red-100 text-red-600 border border-red-200',
+  '#f59e0b': 'bg-amber-100 text-amber-600 border border-amber-200',
+  '#22c55e': 'bg-green-100 text-green-600 border border-green-200',
 }
 
 export default function CardItem({ card, listId, onDelete, onOpenModal }: Props) {
@@ -37,7 +37,7 @@ export default function CardItem({ card, listId, onDelete, onOpenModal }: Props)
       {...attributes}
       {...listeners}
       onClick={() => { if (!isDragging) onOpenModal(card) }}
-      className={`group bg-white rounded-lg p-3 shadow-sm border border-gray-200 hover:shadow-md transition-shadow select-none ${isDragging ? 'ring-2 ring-blue-400' : ''}`}
+      className={`group bg-white rounded-xl p-3 shadow-md border border-white hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all select-none ${isDragging ? 'ring-2 ring-purple-400 shadow-purple-200' : ''}`}
     >
       {/* ラベル */}
       {card.labels.length > 0 && (
@@ -45,7 +45,7 @@ export default function CardItem({ card, listId, onDelete, onOpenModal }: Props)
           {card.labels.map(label => (
             <span
               key={label.id}
-              className={`text-xs font-semibold px-2 py-0.5 rounded-full ${LABEL_STYLE[label.color] ?? 'bg-gray-100 text-gray-600'}`}
+              className={`text-xs font-bold px-2 py-0.5 rounded-full ${LABEL_STYLE[label.color] ?? 'bg-gray-100 text-gray-600 border border-gray-200'}`}
             >
               {label.name}
             </span>
@@ -54,11 +54,11 @@ export default function CardItem({ card, listId, onDelete, onOpenModal }: Props)
       )}
 
       <div className="flex items-start justify-between gap-2">
-        <span className="text-sm text-gray-800 leading-snug break-words flex-1">{card.title}</span>
+        <span className="text-sm font-semibold text-gray-800 leading-snug break-words flex-1">{card.title}</span>
         <button
           onClick={() => onDelete(card.id)}
           onPointerDown={e => e.stopPropagation()}
-          className="opacity-0 group-hover:opacity-100 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded p-0.5 transition-all flex-shrink-0"
+          className="opacity-0 group-hover:opacity-100 text-gray-300 hover:text-red-500 hover:bg-red-50 rounded-lg p-1 transition-all flex-shrink-0"
           title="削除"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -72,7 +72,11 @@ export default function CardItem({ card, listId, onDelete, onOpenModal }: Props)
 
       {/* 期限日 */}
       {card.dueDate && (
-        <div className={`mt-1.5 text-xs font-medium ${isOverdue ? 'text-red-500' : 'text-gray-400'}`}>
+        <div className={`mt-2 inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${
+          isOverdue
+            ? 'bg-red-100 text-red-600 border border-red-200'
+            : 'bg-sky-50 text-sky-600 border border-sky-200'
+        }`}>
           📅 {new Date(card.dueDate).toLocaleString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}{isOverdue ? ' 期限切れ' : ''}
         </div>
       )}
